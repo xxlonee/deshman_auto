@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" 
+  content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" 
+  content="#090b0e">
+  <meta name="description" 
+  content="Автомобили с пробегом и автоаксессуары в Казани. DESHMAN AUTO, ул. Адоратского, 61.">
+  <title>
+    DESHMAN AUTO - автомобили в Казани
+  </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body data-storage="browser">
+  <header class="topbar"><div class="wrap topinner">
+    <a class="brand" 
+    href="#home" 
+    aria-label="DESHMAN AUTO — на главную">
+    <img class="brand-logo" 
+    src="images/deshman-auto-logo.png" 
+    alt="DESHMAN AUTO"></a>
+    <nav class="nav">
+      <a href="#catalog">Автомобили</a>
+      <a href="#wheels">Колёса</a>
+      <a href="#about">О компании</a>
+      <a href="#contacts">Контакты</a></nav>
+    <div class="actions">
+      <button class="icon-btn" id="favoriteTop" type="button" title="Избранное" aria-label="Избранное" aria-pressed="false">
+        <span aria-hidden="true">♡</span><span class="count" id="favCount">0</span>
+      </button>
+      <button class="icon-btn" id="cartOpen" type="button" title="Корзина" aria-label="Корзина" aria-pressed="false" hidden>
+        <span aria-hidden="true">🛒</span><span class="cart-label" aria-hidden="true">Корзина</span><span class="count" id="cartCount">0</span>
+      </button>
+      <button class="login-btn" id="loginOpen" type="button">Войти <span aria-hidden="true">↗</span></button>
+    </div>
+  </div></header>
+  <main id="home" class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="dot"></span> АВТОМОБИЛИ В КАЗАНИ · DESHMAN AUTO</div>
+          <h1>Найди свой.<br><span>Уезжай сегодня.</span></h1>
+          <p>Автомобили с пробегом, которые можно посмотреть вживую на Адоратского, 61.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#catalog">Выбрать автомобиль <span>↘</span></a>
+            <a class="btn light" href="#contacts">Как добраться</a>
+          </div>
+        </div>
+      <div class="hero-photo">
+        <img src="images/v_doroge.jpg" alt="Спортивный автомобиль на дороге">
+        <div class="photo-caption">
+          <small>DESHMAN AUTO</small><strong>Твой путь начинается здесь</strong>
+        </div>
+      </div>
+    </div></section>
+    <section class="section" id="catalog">
+      <div class="section-head">
+        <div>
+          <h2 id="catalogTitle" tabindex="-1">Автомобили</h2>
+        </div>
+        <div class="head-note" id="catalogNote">Найдите подходящий<br>вариант для себя</div>
+      </div>
+      <div class="admin-banner" id="adminBanner"><span>Режим администратора</span>
+        <div class="admin-buttons">
+          <button id="importCars" type="button" hidden>Перенести объявления</button>
+          <button id="addCarOpen" type="button">＋ Добавить авто</button>
+        </div>
+      </div>
+      <div class="filters" id="catalogFilters">
+        <label class="field search-field">
+          <span aria-hidden="true">⌕</span>
+          <input id="search" type="search" aria-label="Поиск по марке или модели" placeholder="Марка или модель">
+        </label>
+        <label class="field filter-select">
+          <span>Цена от, ₽</span>
+          <input id="priceFrom" type="text" inputmode="numeric" placeholder="Без ограничения">
+        </label>
+        <label class="field filter-select">
+          <span>Цена до, ₽</span>
+          <input id="priceTo" type="text" inputmode="numeric" placeholder="Без ограничения">
+        </label>
+        <label class="field filter-select">
+          <span>Год от</span>
+          <select id="yearFrom"><option value="all">Любой год</option></select>
+        </label>
+        <label class="field filter-select">
+          <span>Год до</span>
+          <select id="yearTo"><option value="all">Любой год</option></select>
+        </label>
+        <label class="field filter-select">
+          <span>Тип двигателя</span>
+          <select id="fuelFilter"><option value="all">Любой</option></select>
+        </label>
+        <label class="field filter-select">
+          <span>Кузов</span>
+          <select id="bodyFilter"><option value="all">Любой</option></select>
+        </label>
+        <label class="field filter-select">
+          <span>Привод</span>
+          <select id="driveFilter"><option value="all">Любой</option></select>
+        </label>
+        <label class="field filter-select">
+          <span>Цвет</span>
+          <select id="colorFilter"><option value="">Любой цвет</option></select>
+        </label>
+        <label class="field filter-select">
+          <span>Коробка</span>
+          <select id="transFilter">
+            <option value="all">Любая</option>
+          </select>
+        </label>
+        <label class="field filter-select">
+          <span>Мощность от, л. с.</span>
+          <input id="powerFrom" type="text" inputmode="numeric" placeholder="Без ограничения">
+        </label>
+        <label class="field filter-select">
+          <span>Статус</span>
+          <select id="statusFilter">
+            <option value="all">Любой</option>
+            <option value="available">В наличии</option>
+            <option value="reserved">Забронирован</option>
+          </select>
+        </label>
+        <button class="clear-btn" id="clearFilters" type="button">Сбросить</button>
+      </div>
+      <div class="catalog-info">
+        <span id="resultCount" role="status">Загрузка…</span>
+        <button class="btn light" id="backToCatalog" type="button" hidden>Весь каталог</button>
+      </div>
+      <div class="car-grid" id="carGrid"></div>
+      <p class="empty" id="emptyState" hidden></p>
+    </section>
+    <section class="section" id="wheels">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Аксессуары
+          </div>
+          <h2>Колёса к сезону</h2>
+        </div>
+        <div class="head-note">
+        </div>
+      </div>
+      <div class="wheel-card">
+        <div class="wheel-info">
+          <div class="kicker">Подходящий комплект - в один шаг
+          </div>
+          <h3>Колёса, которые<br>подойдут вашему авто.
+          </h3>
+          <p>Подскажем по размеру, сезону и совместимости. Оставьте заявку — уточним наличие и стоимость.
+          </p>
+          <button class="btn" id="wheelAsk">Подобрать колёса 
+            <span>↗</span>
+          </button>
+        </div>
+        <div class="wheel-image"><img src="images/kolesa.jpg" alt="Автомобильный диск и колесо">
+        </div>
+      </div>
+    </section>
+    <section class="section" 
+    id="about">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Знакомство
+        </div>
+        <h2>О компании
+        </h2>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="kicker">DESHMAN AUTO · КАЗАНЬ
+        </div>
+        <h3>Автомобили с пробегом — в одном месте.
+        </h3><p>Приезжайте посмотреть автомобиль и задать вопросы лично. Мы находимся в Ново-Савиновском районе Казани, на втором этаже по адресу Адоратского, 61.
+        </p>
+        <div class="about-points">
+          <div class="point"><b>10:00—21:00</b>Ежедневно
+          </div>
+          <div class="point">
+            <b>2 этаж
+            </b>Адоратского, 61
+          </div>
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="kicker">ПЕРЕД ПОКУПКОЙ
+        </div>
+        <h3>Посмотрите автомобиль лично.
+        </h3>
+        <p>Выберите автомобиль и позвоните в салон. Когда администратор подтвердит бронь, войдите по номеру, который вы ему назвали. Автомобиль появится в корзине.
+        </p>
+        <div class="about-points">
+          <div class="point">
+            <b>01
+            </b>Выберите авто
+          </div>
+          <div class="point">
+            <b>02
+            </b>Согласуйте визит
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+    <section class="section" 
+    id="contacts">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Ждём вас
+        </div>
+        <h2>Приезжайте в салон
+        </h2>
+      </div>
+    </div>
+    <div class="location">
+      <div class="address">
+        <h3>DESHMAN AUTO
+        </h3>
+        <p>Республика Татарстан, Казань,<br>ул. Адоратского, 61, 2 этаж<br>Ново-Савиновский район
+        </p>
+        <div class="address-meta">
+          <span>Ежедневно · 10:00–21:00
+          </span>
+        </div>
+        <div class="address-meta">
+          <span id="salonPhone">+7 (960) 054-34-93
+          </span>
+          <a id="salonCall" href="tel:+79600543493">Позвонить ↗
+          </a>
+        </div>
+        <div class="address-meta">
+          <a href="https://vk.ru/deshman_auto" 
+          target="_blank" 
+          rel="noreferrer">ВКонтакте ↗
+        </a>
+        <a href="https://yandex.ru/maps/?rtext=~55.843866%2C49.146947" 
+        target="_blank" 
+        rel="noreferrer">Маршрут ↗
+      </a>
+    </div>
+  </div>
+  <div class="map">
+    <iframe title="Яндекс Карты — Казань, улица Адоратского, 61"
+      loading="lazy"
+      src="https://yandex.ru/map-widget/v1/?ll=49.146947%2C55.843866&amp;mode=search&amp;oid=158946267538&amp;ol=biz&amp;z=17">
+    </iframe>
+</div>
+</div>
+</section>
+    <footer class="footer">
+      <div class="footer-top">
+        <span>
+          <strong>DESHMAN AUTO
+          </strong>
+          <br>Автомобили и колёса · Казань
+        </span>
+      </div>
+    </footer>
+  </main>
+  <nav class="bottom-nav">
+    <a href="#catalog">
+      <i>⌕</i>Каталог
+    </a>
+      <a href="#wheels">
+        <i>◉</i>Колёса
+      </a>
+      <button id="favoriteBottom" type="button" aria-pressed="false">
+        <i aria-hidden="true">♡</i>Избранное
+      </button>
+      <a href="#contacts">
+        <i>⌖</i>Контакты
+      </a>
+    </nav>
+  <dialog class="modal" id="modalDialog" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+    <div class="modal-head">
+      <div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+      </div>
+      <button class="close" id="modalClose" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <div id="modalContent"></div>
+    <p class="modal-feedback" id="modalFeedback" role="status" hidden></p>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="scripts/scripts.js"></script>
+</body>
+</html>
