@@ -1,6 +1,4 @@
 # DESHMAN AUTO
-```bash
-python3 server.py
-```
 
+Сайт для компании по продаже автомобилей
 
