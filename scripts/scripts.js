@@ -540,7 +540,7 @@ function openDetails(id) {
       <div class="detail-copy">
         ${reservation ? '<span class="tag reserved detail-tag">Забронирован</span>' : ''}
         <div class="detail-price">${priceText(car.price)}</div>
-        <p class="detail-description">${escapeHtml(car.description || 'Подробное описание автомобиля уточняйте у менеджера.')}</p>
+        <p class="detail-description">${escapeHtml(car.description || 'Подробные характеристики автомобиля уточняйте у менеджера.')}</p>
         <div class="detail-specs">
           ${specs.map(([label, value]) => `<div><span>${label}</span><b>${escapeHtml(value || 'Уточняйте')}</b></div>`).join('')}
         </div>
